@@ -21,6 +21,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+'gold',          // Tambahkan ini
+    'energy',        // Tambahkan ini
+    'is_attacked',   // Tambahkan ini
     ];
 
     /**

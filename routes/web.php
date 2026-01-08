@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Building;
 use App\Models\User;
+use App\Http\Controllers\HomeController; // <--- PASTIKAN BARIS INI ADA!
 
 // 1. Welcome Page
 Route::get('/', function () {
@@ -84,3 +86,11 @@ Route::post('/tanam', function (Request $request) {
         return response()->json(['success' => true, 'added' => $total, 'new_total' => $user->gold]);
     });
 });
+
+Route::post('/build-defense', [App\Http\Controllers\HomeController::class, 'buildDefense'])->name('build.defense');
+
+Route::post('/find-opponent', [HomeController::class, 'findOpponent'])->name('find.opponent');
+
+Route::post('/battle-result', [HomeController::class, 'battleResult'])->name('battle.result');
+
+Route::post('/start-battle', [App\Http\Controllers\HomeController::class, 'startBattle']);

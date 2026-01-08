@@ -48,4 +48,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    
+    public function buildings()
+{
+    // Ini memberitahu Laravel bahwa satu User bisa punya banyak Building
+    return $this->hasMany(Building::class);
+}
 }
